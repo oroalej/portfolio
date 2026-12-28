@@ -161,23 +161,6 @@ const EmailValue = ({ language }: LanguageComponentProps) => {
   );
 };
 
-const PhoneValue = ({ language }: LanguageComponentProps) => {
-  const { phone } = PORTFOLIO_SUMMARY.contacts;
-
-  return (
-    <a
-      aria-label={phone.label}
-      href={phone.href}
-      title={phone.label}
-      className={getCodeTokenClassName("string", language)}
-    >
-      {`'`}
-      <span className="select-all">{phone.display}</span>
-      {`'`}
-    </a>
-  );
-};
-
 const JavaScriptPortfolioSummaryCode = () => {
   const language: CodeLanguage = "javascript";
 
@@ -276,28 +259,22 @@ const JavaScriptPortfolioSummaryCode = () => {
       </CodeLine>
 
       <CodeLine line={18} indent={2}>
-        <CodeProperty name="email" language={language}>
+        <CodeProperty
+          name="email"
+          language={language}
+          withTrailingComma={false}
+        >
           <EmailValue language={language} />
         </CodeProperty>
       </CodeLine>
 
-      <CodeLine line={19} indent={2}>
-        <CodeProperty
-          name="phone"
-          language={language}
-          withTrailingComma={false}
-        >
-          <PhoneValue language={language} />
-        </CodeProperty>
-      </CodeLine>
-
-      <CodeLine line={20} indent={1}>
+      <CodeLine line={19} indent={1}>
         <CodeToken type="punctuation" language={language}>
           {"}"}
         </CodeToken>
       </CodeLine>
 
-      <CodeLine line={21}>
+      <CodeLine line={20}>
         <CodeToken type="punctuation" language={language}>
           {"}"}
         </CodeToken>
@@ -435,30 +412,19 @@ const PhpPortfolioSummaryCode = () => {
           language={language}
           operator="=>"
           operatorClassName={PHP_OPERATOR_SPACING}
+          withTrailingComma={false}
         >
           <EmailValue language={language} />
         </CodeProperty>
       </CodeLine>
 
-      <CodeLine line={19} indent={2}>
-        <CodeProperty
-          name="'phone'"
-          language={language}
-          operator="=>"
-          operatorClassName={PHP_OPERATOR_SPACING}
-          withTrailingComma={false}
-        >
-          <PhoneValue language={language} />
-        </CodeProperty>
-      </CodeLine>
-
-      <CodeLine line={20} indent={1}>
+      <CodeLine line={19} indent={1}>
         <CodeToken type="punctuation" language={language}>
           ]
         </CodeToken>
       </CodeLine>
 
-      <CodeLine line={21}>
+      <CodeLine line={20}>
         <CodeToken type="punctuation" language={language}>
           ]
         </CodeToken>
